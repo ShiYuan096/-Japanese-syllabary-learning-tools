@@ -14,7 +14,7 @@
     *   **输入罗马音（输入模式）**：精确的盲打考核，答对后程序自动判定并毫秒级切换至下一题，流程如丝般顺滑。
 *   ** 美学设计**：极具平衡感的 1:1 双栏布局，严谨的等宽居中面板，搭配虚化渐变的专属日境底图。
 
-## 🚀 如何使用 (How to use)
+## 如何使用 (How to use)
 <img width="2134" height="1401" alt="image" src="https://github.com/user-attachments/assets/ac6c09df-7fb7-492b-99ee-d0ba3d34b3c2" />
 您既可以直接下载或 Clone 此代码仓库到本地，并在浏览器双击打开 `index.html` 立即运行；
 也可以直接在线体验：
