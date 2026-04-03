@@ -1,0 +1,293 @@
+:root {
+    --bg-color: #fcfcfc;
+    --text-main: #333;
+    --accent-red: #e74c3c;
+    --accent-orange: #f39c12;
+    --accent-green: #27ae60;
+    --accent-pink: #fd79a8;
+    --border-color: #333;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Klee One', 'Zen Kurenaido', serif;
+    background-color: var(--bg-color);
+    background-image: radial-gradient(#d1d1d1 0.5px, transparent 0.5px);
+    background-size: 24px 24px;
+    color: var(--text-main);
+    margin: 0; 
+    padding: 20px;
+    display: flex; 
+    flex-direction: column; 
+    align-items: center;
+    min-height: 100vh;
+}
+
+header {
+    text-align: center; 
+    width: 100%; 
+    max-width: 1200px;
+    border-bottom: 2px solid var(--border-color);
+    padding-bottom: 10px; 
+    margin-bottom: 30px;
+}
+
+.container {
+    display: flex; 
+    justify-content: center; 
+    align-items: stretch; /* Ensure both sections stretch to the same height */
+    gap: 40px; 
+    width: 100%; 
+    max-width: 1200px;
+}
+
+/* 左右两侧相同的大方形框和黑色边框 */
+.chart-section, .practice-section {
+    flex: 1; /* 1:1 分配宽度 */
+    width: 50%;
+    background: white; 
+    padding: 30px;
+    border: 2px solid var(--border-color); /* 左右两侧一样大的黑色边框 */
+    display: flex;
+    flex-direction: column;
+}
+
+.practice-section {
+    align-items: center;
+}
+
+.bg-masked {
+    position: relative;
+    overflow: hidden;
+    z-index: 1;
+    background: url('../asset/pic/src1.jpg') center/cover;
+}
+
+.bg-masked::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    /* 大部分是高亮白色遮罩 (0% 到 70%)，到右下最后部分 (100%) 才慢慢趋向透明变清晰 */
+    background: linear-gradient(to bottom right, rgba(255,255,255,0.96) 0%, rgba(255,255,255,0.92) 65%, rgba(255,255,255,0.3) 100%);
+    backdrop-filter: blur(2px); /* 减弱整体刚硬的模糊感，只留一点柔和的毛玻璃，让右下角真正通透清晰 */
+    z-index: -1;
+}
+
+.tabs { 
+    display: flex; 
+    gap: 5px; 
+    margin-bottom: 15px; 
+}
+.tab-btn {
+    padding: 5px 12px; 
+    border: 1px solid var(--border-color);
+    background: white; 
+    cursor: pointer; 
+    font-family: inherit;
+}
+.tab-btn.active { 
+    background: var(--border-color); 
+    color: white; 
+}
+
+.kana-table { 
+    width: 100%; 
+    border-collapse: collapse; 
+    text-align: center; 
+    table-layout: fixed; 
+}
+.kana-table td { 
+    border: 1px solid #f0f0f0; 
+    padding: 10px 2px; 
+}
+.k-h { font-size: 1.8rem; display: block; font-weight: bold; }
+.k-k { font-size: 1.2rem; color: #777; display: block; }
+.k-r { font-size: 1.0rem; color: var(--accent-orange); font-weight: bold; margin-top: 2px;}
+
+/* 右侧闪卡区 */
+.config-box { 
+    font-size: 0.9rem; 
+    width: 100%; 
+    border-bottom: 1px dashed #ccc; 
+    padding-bottom: 15px; 
+    margin-bottom: 15px; 
+    text-align: left;
+}
+
+/* 添加一个中间包裹器，帮助内部元素更好地垂直和水平居中对齐 */
+.quiz-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 300px;
+    flex: 1; /* 撑满剩余空间 */
+    justify-content: center;
+}
+
+#feedback { 
+    height: 30px; 
+    font-weight: bold; 
+    margin-bottom: 10px; 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.card {
+    width: 200px; 
+    height: 240px; 
+    border: 2px solid var(--border-color);
+    margin: 20px 0; 
+    display: flex; 
+    flex-direction: column;
+    justify-content: center; 
+    align-items: center; 
+    background: #fff;
+}
+
+#display-main { font-size: 80px; font-weight: bold; }
+#display-sub { font-size: 1rem; color: #888; margin-top: 10px; }
+
+.input-area { 
+    width: 100%; 
+    min-height: 120px; 
+}
+input[type="text"] {
+    width: 100%; 
+    padding: 12px; 
+    font-size: 1.5rem; 
+    text-align: center;
+    border: 1px solid var(--border-color); 
+    outline: none; 
+    font-family: inherit;
+}
+
+.options-grid { 
+    display: grid; 
+    grid-template-columns: 1fr 1fr; 
+    gap: 10px; 
+    width: 100%;
+}
+.opt-btn {
+    padding: 15px; 
+    border: 1px solid var(--border-color);
+    background: white; 
+    cursor: pointer; 
+    font-family: inherit; 
+    font-size: 1.4rem;
+}
+.opt-btn:hover { 
+    background: #f9f9f9; 
+    border-color: var(--accent-orange); 
+}
+
+.action-btn {
+    margin-top: 20px; 
+    padding: 10px 20px; 
+    cursor: pointer; 
+    background: #333; 
+    color: white; 
+    border: none; 
+    font-family: inherit;
+}
+
+.tag { 
+    padding: 2px 4px; 
+    color: white; 
+    font-size: 0.7rem; 
+    margin-right: 2px; 
+    border-radius: 2px; 
+}
+.bg-h { background: var(--accent-pink); }
+.bg-k { background: var(--accent-orange); }
+.bg-d { background: var(--accent-green); }
+.bg-y { background: var(--accent-red); }
+
+.hidden { display: none !important; }
+
+/* 头部按钮 */
+.header-btn {
+    position: absolute;
+    padding: 8px 15px;
+    font-family: inherit;
+    cursor: pointer;
+    font-size: 1rem;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.right-btn {
+    right: 0;
+    background: white;
+    border: 2px solid var(--border-color);
+    color: var(--text-main);
+}
+.right-btn:hover { background: #f0f0f0; }
+
+.left-btn {
+    left: 0;
+    background: var(--border-color);
+    color: white;
+    border: 2px solid var(--border-color);
+    font-weight: bold;
+}
+.left-btn:hover { background: #555; }
+
+/* Modal 弹窗 */
+.modal {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.modal-content {
+    background: white;
+    padding: 40px;
+    border: 2px solid var(--border-color);
+    width: 90%;
+    max-width: 600px;
+    position: relative;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.close-btn {
+    position: absolute;
+    top: 15px; right: 15px;
+    background: transparent;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--text-main);
+}
+.close-btn:hover { color: var(--accent-red); }
+
+@media (max-width: 800px) {
+    .container { 
+        flex-direction: column; 
+        align-items: center; 
+    }
+    .chart-section, .practice-section { 
+        width: 100%; 
+    }
+    .header-btn {
+        position: static;
+        margin-top: 10px;
+    }
+    .left-btn {
+        margin-top: 0;
+        margin-bottom: 10px;
+    }
+    header {
+        flex-direction: column;
+    }
+}
